@@ -1,0 +1,501 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>EcoEat — Sustainable Recipes & Carbon Tools</title>
+  <meta name="description" content="EcoEat — Delicious, healthy and sustainable recipes with carbon footprint data, food miles and personalized diet plans." />
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CDN (for demo single-file) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- AOS for scroll animations -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+  <!-- Chart.js for footprint charts -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <style>
+    :root{
+      --green-700:#2E7D32;
+      --green-500:#66BB6A;
+      --earth:#A1887F;
+      --bg:#F1F8E9;
+    }
+    body{font-family:'Open Sans',sans-serif;background:linear-gradient(180deg, #f7fbf6 0%, #ffffff 100%)}
+    .logo-letter{font-family:'Poppins',sans-serif}
+    /* subtle floating animation for hero veg */
+    .floaty{animation:floaty 6s ease-in-out infinite}
+    @keyframes floaty{0%{transform:translateY(0)}50%{transform:translateY(-8px)}100%{transform:translateY(0)}}
+
+    /* recipe image overlay */
+    .card-img{background-size:cover;background-position:center}
+
+    /* simple glass card */
+    .glass{background:rgba(255,255,255,0.7);backdrop-filter: blur(6px)}
+
+    /* recipe modal */
+    .modal-backdrop{background:rgba(12,12,12,0.6)}
+  </style>
+</head>
+<body class="text-gray-800 leading-relaxed">
+  <!-- NAV -->
+  <nav class="w-full sticky top-0 z-50 backdrop-blur glass px-6 py-3 shadow-sm">
+    <div class="max-w-6xl mx-auto flex items-center justify-between">
+      <a href="#hero" class="flex items-center gap-3">
+        <svg width="46" height="46" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="32" cy="32" r="30" fill="#E8F5E9" stroke="var(--green-700)" stroke-width="2"/>
+          <path d="M19 36c6-6 14-6 20 0" stroke="var(--green-700)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M24 23c3-6 9-8 14-9" stroke="var(--green-700)" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <div>
+          <div class="logo-letter text-xl font-bold" style="color:var(--green-700)">EcoEat</div>
+          <div class="text-xs text-gray-600 -mt-1">Eat Well • Live Sustainably</div>
+        </div>
+      </a>
+
+      <div class="hidden md:flex items-center gap-6 text-sm">
+        <a href="#recipes" class="hover:text-green-700">Recipes</a>
+        <a href="#calculator" class="hover:text-green-700">Carbon Calculator</a>
+        <a href="#diet" class="hover:text-green-700">Diet Planner</a>
+        <a href="#about" class="hover:text-green-700">About</a>
+        <a href="#contact" class="hover:text-green-700">Contact</a>
+      </div>
+
+      <div class="md:hidden">
+        <button id="menuBtn" class="p-2 rounded-md border border-gray-200">☰</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header id="hero" class="max-w-6xl mx-auto py-16 px-6 flex flex-col md:flex-row gap-10 items-center">
+    <div class="md:w-1/2" data-aos="fade-right">
+      <h1 class="text-4xl md:text-5xl font-bold mb-4 logo-letter" style="color:var(--green-700)">EcoEat</h1>
+      <p class="text-lg text-gray-700 mb-6">Delicious, healthy recipes that are gentle on the planet. See food miles, carbon footprints, calories and more — then build a sustainable weekly plan tailored to you.</p>
+      <div class="flex gap-3">
+        <a href="#recipes" class="px-5 py-3 rounded-md shadow inline-block bg-gradient-to-br from-green-500 to-green-700 text-white font-semibold">Explore Recipes</a>
+        <a href="#calculator" class="px-5 py-3 rounded-md border border-green-300 text-green-700 font-semibold">Calculate Footprint</a>
+      </div>
+      <ul class="mt-6 text-sm text-gray-600 space-y-2">
+        <li>✅ Seasonal & local recommendations</li>
+        <li>✅ Carbon & calorie transparency</li>
+        <li>✅ Personalized sustainable diet planner</li>
+      </ul>
+    </div>
+
+    <div class="md:w-1/2 flex justify-center" data-aos="fade-left">
+      <div class="relative w-full max-w-xl">
+        <img class="floaty rounded-2xl shadow-xl" src="https://images.unsplash.com/photo-1543352634-8a3f3f10d0e1?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=ae9d1a6f54b8c9c7d4cc1a4a0d8c97e8" alt="Fresh salad" />
+        <div class="absolute -bottom-4 -left-6 glass p-3 rounded-xl shadow-md w-64">
+          <div class="text-xs text-gray-700">Featured</div>
+          <div class="font-semibold">Seasonal Quinoa Salad</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- WHY SUSTAINABILITY -->
+  <section class="max-w-6xl mx-auto px-6 py-8 grid md:grid-cols-3 gap-6" data-aos="fade-up">
+    <div class="glass p-6 rounded-lg shadow">
+      <h3 class="font-semibold text-lg">Why it matters</h3>
+      <p class="text-sm text-gray-600 mt-2">Food production is responsible for roughly 25% of global greenhouse gas emissions. Choosing seasonal, plant-forward meals reduces impact and supports local farmers.</p>
+    </div>
+    <div class="glass p-6 rounded-lg shadow">
+      <h3 class="font-semibold text-lg">Low food miles</h3>
+      <p class="text-sm text-gray-600 mt-2">We surface food miles per recipe so you can prefer ingredients grown near you.</p>
+    </div>
+    <div class="glass p-6 rounded-lg shadow">
+      <h3 class="font-semibold text-lg">Transparent nutrition</h3>
+      <p class="text-sm text-gray-600 mt-2">Calories, macros and tips for swaps (eg. local beans instead of imported lentils).</p>
+    </div>
+  </section>
+
+  <!-- RECIPES GRID -->
+  <section id="recipes" class="max-w-6xl mx-auto px-6 py-10">
+    <div class="flex items-center justify-between mb-6">
+      <h2 class="text-2xl font-bold">Recipes</h2>
+      <div class="text-sm text-gray-600">Click any recipe to open full details</div>
+    </div>
+
+    <div id="recipesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+  </section>
+
+  <!-- calculator -->
+  <section id="calculator" class="max-w-6xl mx-auto px-6 py-10">
+    <h2 class="text-2xl font-bold mb-4">Carbon Footprint Calculator</h2>
+    <p class="text-sm text-gray-600 mb-4">Estimate annual food-related CO₂e (a simplified model for demonstration).</p>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div class="glass p-6 rounded-lg">
+        <label class="block text-sm font-semibold mb-2">Daily red meat servings (0-3)</label>
+        <input id="meat" type="range" min="0" max="3" step="0.1" value="0.3" oninput="updateCalc()" />
+        <div class="text-xs text-gray-600 mt-2"><span id="meatVal">0.3</span> servings/day</div>
+
+        <label class="block text-sm font-semibold mt-4 mb-2">Daily dairy servings (0-6)</label>
+        <input id="dairy" type="range" min="0" max="6" step="0.1" value="1" oninput="updateCalc()" />
+        <div class="text-xs text-gray-600 mt-2"><span id="dairyVal">1</span> servings/day</div>
+
+        <label class="block text-sm font-semibold mt-4 mb-2">Daily plant servings (0-10)</label>
+        <input id="plants" type="range" min="0" max="10" step="0.1" value="4" oninput="updateCalc()" />
+        <div class="text-xs text-gray-600 mt-2"><span id="plantsVal">4</span> servings/day</div>
+
+        <label class="block text-sm font-semibold mt-4 mb-2">Avg. food miles per ingredient (km)</label>
+        <input id="miles" type="range" min="1" max="4000" step="1" value="150" oninput="updateCalc()" />
+        <div class="text-xs text-gray-600 mt-2"><span id="milesVal">150</span> km</div>
+
+        <label class="block text-sm font-semibold mt-4 mb-2">Food wasted/week (kg)</label>
+        <input id="waste" type="range" min="0" max="10" step="0.1" value="1" oninput="updateCalc()" />
+        <div class="text-xs text-gray-600 mt-2"><span id="wasteVal">1</span> kg/week</div>
+      </div>
+
+      <div class="glass p-6 rounded-lg">
+        <h3 class="font-semibold">Estimated annual CO₂e</h3>
+        <div class="mt-4 text-3xl font-bold" id="co2e">-- kg CO₂e</div>
+        <canvas id="co2Chart" height="160" class="mt-6"></canvas>
+        <div class="mt-4 text-sm text-gray-600">Tip: reducing one daily serving of red meat and cutting food waste by 50% are highly effective.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Diet Planner -->
+  <section id="diet" class="max-w-6xl mx-auto px-6 py-10">
+    <h2 class="text-2xl font-bold mb-4">Personalized Diet Planner</h2>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="glass p-6 rounded-lg">
+        <h3 class="font-semibold">Tell us about you</h3>
+        <div class="mt-3 text-sm text-gray-600">Answer a few quick questions and get a 7-day sustainable meal plan.</div>
+        <form id="plannerForm" onsubmit="generatePlan(event)" class="mt-4 space-y-3">
+          <div>
+            <label class="text-sm font-semibold">Diet preference</label>
+            <select id="pref" class="w-full mt-1 rounded border p-2">
+              <option value="omnivore">Omnivore</option>
+              <option value="flexitarian">Flexitarian</option>
+              <option value="vegetarian">Vegetarian</option>
+              <option value="vegan">Vegan</option>
+            </select>
+          </div>
+          <div>
+            <label class="text-sm font-semibold">Allergies / avoids (comma separated)</label>
+            <input id="allergies" class="w-full mt-1 rounded border p-2" placeholder="e.g. peanuts, gluten" />
+          </div>
+          <div>
+            <label class="text-sm font-semibold">Weekly calorie target (approx)</label>
+            <input id="calTarget" type="number" class="w-full mt-1 rounded border p-2" value="14000" />
+          </div>
+          <div>
+            <button class="w-full py-2 rounded bg-gradient-to-br from-green-500 to-green-700 text-white font-semibold">Generate Plan</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="md:col-span-2 glass p-6 rounded-lg">
+        <h3 class="font-semibold">Your 7-day Sustainable Plan</h3>
+        <div id="planArea" class="mt-4 space-y-3 text-sm text-gray-700">No plan yet — create one!</div>
+        <div class="mt-4 flex gap-3">
+          <button id="savePlanBtn" class="px-4 py-2 rounded border" onclick="downloadPlan()">Download JSON</button>
+          <button id="printPlanBtn" class="px-4 py-2 rounded border" onclick="window.print()">Print</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="max-w-6xl mx-auto px-6 py-10" data-aos="fade-up">
+    <h2 class="text-2xl font-bold mb-4">About EcoEat</h2>
+    <div class="glass p-6 rounded-lg">
+      <p class="text-sm text-gray-700">EcoEat is a demonstration platform that combines tasty recipes with sustainability data. The goal is to make it easy to choose meals that are nutritious, delicious and lower-impact. All carbon and food-mile numbers are simplified estimates intended for education; for highly accurate footprinting use specialised tools.</p>
+
+      <h3 class="font-semibold mt-4">Our commitments</h3>
+      <ul class="list-disc pl-6 text-sm text-gray-700 mt-2">
+        <li>Promote seasonal & local ingredients</li>
+        <li>Show transparent nutrition & carbon estimates</li>
+        <li>Provide practical swaps to lower footprint</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="max-w-6xl mx-auto px-6 py-10" data-aos="fade-up">
+    <h2 class="text-2xl font-bold mb-4">Contact Us</h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div class="glass p-6 rounded-lg">
+        <form id="contactForm" onsubmit="submitContact(event)" class="space-y-3">
+          <input id="cname" required placeholder="Your name" class="w-full p-2 rounded border" />
+          <input id="cemail" type="email" required placeholder="Email" class="w-full p-2 rounded border" />
+          <textarea id="cmessage" required placeholder="Message" class="w-full p-2 rounded border"></textarea>
+          <div><button class="px-4 py-2 rounded bg-green-600 text-white">Send Message</button></div>
+        </form>
+        <div id="contactStatus" class="mt-3 text-sm text-gray-600"></div>
+      </div>
+
+      <div class="glass p-6 rounded-lg">
+        <h3 class="font-semibold">Visit</h3>
+        <p class="text-sm text-gray-700">Demo HQ — 123 Green Lane, Example City</p>
+        <div class="mt-3">
+          <iframe class="w-full h-48 rounded" loading="lazy" src="https://maps.google.com/maps?q=kilometres%20from%20farm&t=&z=6&ie=UTF8&iwloc=&output=embed"></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="max-w-6xl mx-auto px-6 py-8 text-sm text-gray-600">
+    <div class="flex justify-between items-center">
+      <div>© <span id="year"></span> EcoEat — Built with ♻️</div>
+      <div>Made for learning & demo purposes</div>
+    </div>
+  </footer>
+
+  <!-- Recipe Modal (hidden initially) -->
+  <div id="modal" class="fixed inset-0 hidden items-center justify-center modal-backdrop z-50">
+    <div class="bg-white rounded-lg max-w-4xl w-full shadow-lg overflow-auto max-h-[90vh] p-6">
+      <button class="ml-auto mb-2 text-gray-500" onclick="closeModal()">✕ Close</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    AOS.init({duration:800, once:true});
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Simple recipe database (sample data)
+    const RECIPES = [
+      {
+        id: 'qsalad', title: 'Seasonal Quinoa Salad', img: 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?q=80&w=1400&auto=format&fit=crop',
+        desc: 'Fresh quinoa with seasonal greens, roasted veggies and lemon tahini.',
+        ingredients: ['Quinoa','Local greens','Tomato','Cucumber','Olive oil','Lemon','Tahini'],
+        steps: ['Cook quinoa, cool down','Chop veggies and toss','Mix dressing and combine','Serve chilled'],
+        calories: 420, food_miles: 80, carbon_kg: 0.9, category: 'vegetarian'
+      },
+      {
+        id: 'lentil-dal', title: 'Homestyle Lentil Dal', img: 'https://images.unsplash.com/photo-1604908177522-6f6e6a6a4b8b?q=80&w=1400&auto=format&fit=crop',
+        desc: 'Comforting spiced lentils — protein-rich and low impact.',
+        ingredients: ['Red lentils','Onion','Tomato','Spices','Ghee or oil'],
+        steps: ['Sauté aromatics','Add lentils & simmer','Finish with tempering'],
+        calories: 330, food_miles: 60, carbon_kg: 0.6, category: 'vegan'
+      },
+      {
+        id: 'chickpea-bowl', title: 'Chickpea & Veggie Bowl', img: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?q=80&w=1400&auto=format&fit=crop',
+        desc: 'Roasted chickpeas, seasonal veg and a citrus vinaigrette.',
+        ingredients: ['Chickpeas','Seasonal veg','Olive oil','Lemon','Herbs'],
+        steps: ['Roast chickpeas & veg','Toss with vinaigrette','Serve warm'],
+        calories: 480, food_miles: 120, carbon_kg: 0.8, category: 'vegetarian'
+      },
+      {
+        id: 'panfish', title: 'Pan-Seared Local Fish', img: 'https://images.unsplash.com/photo-1543362906-acfc16c67564?q=80&w=1400&auto=format&fit=crop',
+        desc: 'Sustainably sourced local fish with lemon & herbs.',
+        ingredients: ['Local fish fillet','Lemon','Herbs','Olive oil'],
+        steps: ['Sear fish skin-side down','Finish with lemon and herbs'],
+        calories: 360, food_miles: 50, carbon_kg: 1.8, category: 'pescatarian'
+      },
+      {
+        id: 'tofu-stir', title: 'Tofu Stir-Fry with Greens', img: 'https://images.unsplash.com/photo-1604908177523-bf3f3e3f3f3e?q=80&w=1400&auto=format&fit=crop',
+        desc: 'Quick tofu stir-fry with seasonal greens and garlic.',
+        ingredients: ['Tofu','Greens','Garlic','Soy sauce','Sesame oil'],
+        steps: ['Press and cube tofu','Stir-fry with garlic & veg','Add sauce and serve'],
+        calories: 420, food_miles: 200, carbon_kg: 0.7, category: 'vegan'
+      },
+      {
+        id: 'roast-veg', title: 'Roasted Root Vegetables', img: 'https://images.unsplash.com/photo-1543352636-8b3e4b1f28a1?q=80&w=1400&auto=format&fit=crop',
+        desc: 'Simple roasted roots tossed in herbs — great as a side or main.',
+        ingredients: ['Carrot','Beet','Potato','Herbs','Olive oil'],
+        steps: ['Chop roots','Toss in oil & herbs','Roast until tender'],
+        calories: 300, food_miles: 30, carbon_kg: 0.3, category: 'vegetarian'
+      }
+    ];
+
+    // Build recipes grid
+    const grid = document.getElementById('recipesGrid');
+    RECIPES.forEach(r=>{
+      const card = document.createElement('article');
+      card.className = 'rounded-lg shadow overflow-hidden glass';
+      card.innerHTML = `
+        <div class="h-48 card-img" style="background-image:url('${r.img}')"></div>
+        <div class="p-4">
+          <h3 class="font-semibold">${r.title}</h3>
+          <div class="text-sm text-gray-600 mt-1">${r.desc}</div>
+          <div class="mt-3 flex items-center justify-between">
+            <div class="text-xs text-gray-500">${r.calories} kcal • ${r.food_miles} km</div>
+            <button class="px-3 py-1 bg-green-600 text-white rounded text-xs" onclick="openRecipe('${r.id}')">View</button>
+          </div>
+        </div>
+      `;
+      grid.appendChild(card);
+    });
+
+    // Modal functions
+    function openRecipe(id){
+      const r = RECIPES.find(x=>x.id===id);
+      const modal = document.getElementById('modal');
+      const content = document.getElementById('modalContent');
+      content.innerHTML = `
+        <div class="grid md:grid-cols-2 gap-6">
+          <div>
+            <img src="${r.img}" class="w-full rounded-lg shadow" />
+          </div>
+          <div>
+            <h2 class="text-2xl font-bold mb-2">${r.title}</h2>
+            <div class="text-sm text-gray-600 mb-3">${r.desc}</div>
+            <div class="text-sm"><strong>Calories:</strong> ${r.calories} kcal</div>
+            <div class="text-sm"><strong>Estimated food miles:</strong> ${r.food_miles} km</div>
+            <div class="text-sm"><strong>Estimated Carbon:</strong> ${r.carbon_kg} kg CO₂e per serving</div>
+            <div class="mt-3 text-sm text-gray-700"><strong>Ingredients:</strong><ul class="list-disc pl-5 mt-1">${r.ingredients.map(i=>`<li>${i}</li>`).join('')}</ul></div>
+            <div class="mt-3 text-sm text-gray-700"><strong>Steps:</strong><ol class="pl-5 list-decimal mt-1">${r.steps.map(s=>`<li>${s}</li>`).join('')}</ol></div>
+            <div class="mt-4 flex gap-3">
+              <button class="px-3 py-2 rounded bg-green-600 text-white" onclick="saveToPlan('${r.id}')">Save to Plan</button>
+              <button class="px-3 py-2 rounded border" onclick="estimateSwap('${r.id}')">Suggest Low-impact Swap</button>
+            </div>
+          </div>
+        </div>
+      `;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+    window.openRecipe = openRecipe;
+    function closeModal(){
+      const modal = document.getElementById('modal');
+      modal.classList.remove('flex');
+      modal.classList.add('hidden');
+    }
+    window.closeModal = closeModal;
+
+    // Calculator logic (very simplified model)
+    const meat = document.getElementById('meat');
+    const dairy = document.getElementById('dairy');
+    const plants = document.getElementById('plants');
+    const miles = document.getElementById('miles');
+    const waste = document.getElementById('waste');
+
+    function updateCalc(){
+      document.getElementById('meatVal').textContent = Number(meat.value).toFixed(1);
+      document.getElementById('dairyVal').textContent = Number(dairy.value).toFixed(1);
+      document.getElementById('plantsVal').textContent = Number(plants.value).toFixed(1);
+      document.getElementById('milesVal').textContent = Number(miles.value);
+      document.getElementById('wasteVal').textContent = Number(waste.value);
+
+      // Simplified emissions factors (kg CO2e per serving per year)
+      // red meat ~ 27 kg CO2e per serving-year (scaled), dairy ~ 3, plants ~0.5, food miles contribute 0.02 kg per km annually, waste emits 2.5 kg per kg/week/year simplified
+      const meatCO2 = Number(meat.value) * 27 * 365 / 365; // keep simple: per serving multiplier
+      const dairyCO2 = Number(dairy.value) * 3 * 365 / 365;
+      const plantCO2 = Number(plants.value) * 0.5 * 365 / 365;
+      const milesCO2 = Number(miles.value) * 0.02 * 365/365;
+      const wasteCO2 = Number(waste.value) * 2.5 * 52;
+
+      const total = (meatCO2 + dairyCO2 + plantCO2 + milesCO2 + wasteCO2).toFixed(1);
+      document.getElementById('co2e').textContent = total + ' kg CO₂e (annual estimate)';
+
+      updateChart([meatCO2.toFixed(1), dairyCO2.toFixed(1), plantCO2.toFixed(1), milesCO2.toFixed(1), wasteCO2.toFixed(1)]);
+    }
+    // init chart
+    let co2Chart;
+    function updateChart(data){
+      const ctx = document.getElementById('co2Chart').getContext('2d');
+      if(co2Chart) co2Chart.destroy();
+      co2Chart = new Chart(ctx,{
+        type:'doughnut',
+        data:{labels:['Meat','Dairy','Plants','Food miles','Waste'], datasets:[{data:data}]},
+        options:{plugins:{legend:{position:'bottom'}}}
+      });
+    }
+    updateCalc();
+
+    // Planner: save recipe to local 'currentPlan' (simple single-day push) then generate week
+    function saveToPlan(id){
+      const stored = JSON.parse(localStorage.getItem('eco_plan_temp')||'[]');
+      stored.push(id);
+      localStorage.setItem('eco_plan_temp', JSON.stringify(stored));
+      alert('Saved recipe to your temporary plan. Generate a 7-day plan from the Diet Planner.');
+    }
+    window.saveToPlan = saveToPlan;
+
+    function estimateSwap(id){
+      const r = RECIPES.find(x=>x.id===id);
+      let msg = 'Try the following low-impact swaps:\n';
+      if(r.category==='pescatarian' || r.title.toLowerCase().includes('fish')) msg += '- Choose small-scale local fish or a legume-based dish instead of high-impact fish where possible.\n';
+      msg += '- Increase local seasonal vegetables in place of imported ingredients.\n';
+      msg += '- Reduce portion of animal protein by half and add whole grains.';
+      alert(msg);
+    }
+    window.estimateSwap = estimateSwap;
+
+    // Planner generation
+    function generatePlan(e){
+      e.preventDefault();
+      const pref = document.getElementById('pref').value;
+      const allergies = document.getElementById('allergies').value.split(',').map(x=>x.trim().toLowerCase()).filter(Boolean);
+      const cal = Number(document.getElementById('calTarget').value) || 14000;
+
+      // filter recipes by preference
+      const allowed = RECIPES.filter(r=>{
+        if(pref==='vegan' && r.category==='pescatarian') return false;
+        if(pref==='vegetarian' && r.category==='pescatarian') return false;
+        if(pref==='flexitarian') return true;
+        return true;
+      }).filter(r=>{
+        // allergies filter: check ingredients
+        const ing = r.ingredients.join(' ').toLowerCase();
+        for(const a of allergies){ if(ing.includes(a)) return false; }
+        return true;
+      });
+
+      // naive week build: choose 7 items cycling through allowed; prefer lower carbon ones
+      const sorted = allowed.sort((a,b)=>a.carbon_kg - b.carbon_kg);
+      const plan = [];
+      for(let i=0;i<7;i++){
+        const pick = sorted[i % sorted.length];
+        plan.push({day: i+1, id: pick.id, title: pick.title, calories: pick.calories, carbon_kg: pick.carbon_kg});
+      }
+
+      localStorage.setItem('eco_week_plan', JSON.stringify(plan));
+      renderPlan(plan);
+    }
+
+    function renderPlan(plan){
+      const area = document.getElementById('planArea');
+      area.innerHTML = '';
+      plan.forEach(p=>{
+        const el = document.createElement('div');
+        el.className = 'p-3 rounded border';
+        el.innerHTML = `<div class="flex items-center justify-between"><div><strong>Day ${p.day}</strong> — ${p.title}</div><div class="text-xs text-gray-600">${p.calories} kcal • ${p.carbon_kg} kg CO₂e</div></div>`;
+        area.appendChild(el);
+      });
+    }
+
+    // On load, show saved week if exists
+    const saved = JSON.parse(localStorage.getItem('eco_week_plan')||'null');
+    if(saved) renderPlan(saved);
+
+    function downloadPlan(){
+      const plan = JSON.parse(localStorage.getItem('eco_week_plan')||'[]');
+      const blob = new Blob([JSON.stringify(plan,null,2)],{type:'application/json'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url; a.download = 'ecoeat_plan.json'; a.click(); URL.revokeObjectURL(url);
+    }
+    window.downloadPlan = downloadPlan;
+
+    // contact form handler (demo)
+    function submitContact(e){
+      e.preventDefault();
+      document.getElementById('contactStatus').textContent = 'Thanks! (This demo does not send real emails.)';
+      e.target.reset();
+    }
+
+    // small responsive menu
+    document.getElementById('menuBtn').addEventListener('click',()=>{
+      const nav = document.createElement('div');
+      nav.innerHTML = `\n        <div class=\"fixed inset-0 bg-white z-40 p-6\">\n          <div class=\"flex justify-between items-center\"><strong>EcoEat</strong><button id=\"closeMenu\">✕</button></div>\n          <div class=\"mt-6 space-y-3\">\n            <a href=\"#recipes\">Recipes</a><br/>\n            <a href=\"#calculator\">Calculator</a><br/>\n            <a href=\"#diet\">Diet Planner</a><br/>\n            <a href=\"#about\">About</a><br/>\n            <a href=\"#contact\">Contact</a>\n          </div>\n        </div>`;
+      document.body.appendChild(nav);
+      document.getElementById('closeMenu').addEventListener('click',()=>nav.remove());
+    });
+
+    // small utility: if user clicks saved recipe link from page, open it
+    window.saveToPlan = saveToPlan;
+
+  </script>
+</body>
+</html>
